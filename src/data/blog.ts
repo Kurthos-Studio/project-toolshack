@@ -13,6 +13,19 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 'checking-compromised-passwords',
+    title: 'Is Your Password Already Compromised? How to Check and Respond',
+    slug: 'check-passwords-for-data-breaches',
+    excerpt:
+      'Learn how breach-checking tools protect you, how to use them safely, and a practical routine for checking passwords regularly.',
+    category: 'Security',
+    relatedTools: ['password-generator'],
+    author: 'Toolshack Team',
+    publishedDate: '2026-12-26',
+    readingTime: 12,
+    contentFile: 'password-breach-checking.md',
+  },
+  {
     id: 'regex-explained',
     title: 'Regular Expressions Explained: From Basics to Powerful Pattern Matching',
     slug: 'regular-expressions-explained',
@@ -182,3 +195,9 @@ export const blogPosts: BlogPost[] = [
     contentFile: 'unix-timestamp.md',
   },
 ];
+
+export function getBlogPostsNewestFirst(): BlogPost[] {
+  return [...blogPosts].sort(
+    (a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime(),
+  );
+}

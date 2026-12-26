@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { blogPosts } from '../../data/blog';
+import { blogPosts, getBlogPostsNewestFirst } from '../../data/blog';
 import { siteConfig } from '../../data/site';
 import '../../styles/blog.css';
 
@@ -25,9 +25,7 @@ if (currentPage > totalPages) {
 }
 
 // Sort posts by date (newest first)
-const sortedPosts = blogPosts.sort(
-  (a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime()
-);
+const sortedPosts = getBlogPostsNewestFirst();
 
 // Get posts for current page
 const startIndex = (currentPage - 1) * POSTS_PER_PAGE;

@@ -48,6 +48,10 @@ This file documents all standards and workflows for Project Toolshack. Read this
 - `/src/pages/blog/[slug].astro` - Add markdown import (top) and mapping (postModules object)
 - `/src/content/blog/filename.md` - Create new markdown file
 
+The homepage's "Latest from the blog" section must always display the most recent
+posts by `publishedDate` in newest-first order. Use the shared newest-first helper;
+do not randomize this section or rely on array insertion order.
+
 ### 2. Fact-Checking Requirements
 
 **MANDATORY:** Before publishing any blog post

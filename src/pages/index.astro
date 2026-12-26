@@ -3,7 +3,7 @@ import AdSlot from '../components/AdSlot.astro';
 import ToolCard from '../components/ToolCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig, tools } from '../data/site';
-import { blogPosts } from '../data/blog';
+import { getBlogPostsNewestFirst } from '../data/blog';
 
 // Featured tools that should always be shown
 const featuredSlugs = ['qr-code-generator', 'regex-tester', 'password-generator', 'color-picker'];
@@ -14,7 +14,7 @@ const remainingTools = tools.filter(t => !featuredSlugs.includes(t.slug));
 
 // Encode data for client-side processing
 const remainingToolsJson = JSON.stringify(remainingTools);
-const blogPostsJson = JSON.stringify(blogPosts);
+const latestBlogPosts = getBlogPostsNewestFirst().slice(0, 3);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -44,8 +44,14 @@ const schema = {
       </div>
       <a href="/blog/" class="link-arrow">View all posts →</a>
     </div>
-    <div class="blog-preview-grid" id="blogGrid" data-posts={blogPostsJson}>
-      <!-- Populated by client-side script -->
+    <div class="blog-preview-grid">
+      {latestBlogPosts.map((post) => (
+        <a href={`/blog/${post.slug}/`} class="blog-preview-card">
+          <h3>{post.title}</h3>
+          <p>{post.excerpt}</p>
+          <span class="blog-meta">{post.readingTime} min read</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -83,22 +89,6 @@ const schema = {
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       return arr;
-    }
-
-    // Randomize blog posts
-    const blogGrid = document.getElementById('blogGrid');
-    const postsData = blogGrid.getAttribute('data-posts');
-    if (postsData) {
-      const allPosts = JSON.parse(postsData);
-      const randomPosts = shuffleArray(allPosts).slice(0, 3);
-      
-      blogGrid.innerHTML = randomPosts.map(post => `
-        <a href="/blog/${post.slug}/" class="blog-preview-card">
-          <h3>${post.title}</h3>
-          <p>${post.excerpt}</p>
-          <span class="blog-meta">${post.readingTime} min read</span>
-        </a>
-      `).join('');
     }
 
     // Randomize tools
